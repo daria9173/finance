@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личные финансы - Трекер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h1>💰 Личные финансы</h1>
+            <div>
+                <span id="welcome-user" style="margin-right: 15px;"></span>
+                <button onclick="logout()" style="background: #dc3545; padding: 8px 15px;">Выйти</button>
+            </div>
+        </div>
+        
+        <!-- Баланс -->
+        <div class="balance-panel">
+            <div class="balance-card">
+                <h3>Баланс</h3>
+                <div class="balance-amount" id="balance">0 ₽</div>
+            </div>
+            <div class="income-card">
+                <h3>Доходы</h3>
+                <div class="income-amount" id="total-income">0 ₽</div>
+            </div>
+            <div class="expense-card">
+                <h3>Расходы</h3>
+                <div class="expense-amount" id="total-expense">0 ₽</div>
+            </div>
+        </div>
+        
+        <!-- Форма добавления (без изменений) -->
+        <div class="add-form">
+            <h2>➕ Добавить операцию</h2>
+            <form id="transaction-form">
+                <select id="type" required>
+                    <option value="income">💰 Доход</option>
+                    <option value="expense">💸 Расход</option>
+                </select>
+                <input type="number" id="amount" placeholder="Сумма" step="0.01" required>
+                <input type="text" id="category" placeholder="Категория" required>
+                <input type="text" id="description" placeholder="Описание">
+                <input type="date" id="transaction_date" required>
+                <button type="submit">Добавить</button>
+            </form>
+        </div>
+        
+        <!-- Таблица транзакций -->
+        <div class="transactions">
+            <h2>📋 История операций</h2>
+            <table id="transactions-table">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Тип</th>
+                        <th>Категория</th>
+                        <th>Описание</th>
+                        <th>Сумма</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody id="transactions-list"></tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="dashboard.js"></script>
+</body>
+</html>
